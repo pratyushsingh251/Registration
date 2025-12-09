@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* Custom Styles to complement Tailwind */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="glass-panel w-full max-w-2xl p-8 relative overflow-hidden">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">University Registration</h1>
+            <p class="text-gray-500 mt-2">Programming Assignment 2</p>
+            <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="regForm" action="process.php" method="POST" class="space-y-6">
+            
+            <!-- Personal Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                    <input type="text" name="firstname" required class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="John">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                    <input type="text" name="lastname" required class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="Doe">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" name="email" required class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="john@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" name="phone" required class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="+1 (555) 000-0000">
+                </div>
+            </div>
+
+            <!-- Course Selection -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Select Course</label>
+                <select name="course" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Web Development">Web Development</option>
+                </select>
+            </div>
+
+            <!-- Gender -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                <div class="flex space-x-6">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="gender" value="Male" checked class="text-blue-600 focus:ring-blue-500">
+                        <span class="text-gray-700">Male</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="gender" value="Female" class="text-blue-600 focus:ring-blue-500">
+                        <span class="text-gray-700">Female</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 transform hover:scale-[1.02] shadow-lg">
+                Complete Registration
+            </button>
+        </form>
+
+        <!-- Result Display Area (Hidden by default, used for Preview Demo) -->
+        <div id="resultArea" class="hidden animate-fade-in">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Submission Successful!</h2>
+                <p class="text-gray-600">Here are the details we received:</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div id="dynamicContent" class="space-y-3">
+                    <!-- Content will be injected here via jQuery -->
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="mt-6 w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-300">
+                Register Another
+            </button>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // == ASSIGNMENT NOTE ==
+            // In a real PHP environment, the form submits directly to 'process.php'.
+            // However, for this browser preview, we intercept the submit event to 
+            // simulate the PHP "echo" output using jQuery as requested.
+            
+            $('#regForm').submit(function(e) {
+                // Prevent actual submission for this demo (remove this line on real server)
+                e.preventDefault(); 
+                
+                // 1. Collect Data using jQuery
+                const firstName = $('input[name="firstname"]').val();
+                const lastName = $('input[name="lastname"]').val();
+                const email = $('input[name="email"]').val();
+                const phone = $('input[name="phone"]').val();
+                const course = $('select[name="course"]').val();
+                const gender = $('input[name="gender"]:checked').val();
+
+                // 2. Format and Style Data (Simulating PHP Echo)
+                const formattedHtml = `
+                    <div class="flex justify-between border-b border-gray-200 py-2">
+                        <span class="font-semibold text-gray-600">Full Name:</span>
+                        <span class="text-gray-800">${firstName} ${lastName}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-200 py-2">
+                        <span class="font-semibold text-gray-600">Email:</span>
+                        <span class="text-gray-800">${email}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-200 py-2">
+                        <span class="font-semibold text-gray-600">Phone:</span>
+                        <span class="text-gray-800">${phone}</span>
+                    </div>
+                    <div class="flex justify-between border-b border-gray-200 py-2">
+                        <span class="font-semibold text-gray-600">Course:</span>
+                        <span class="text-blue-600 font-bold">${course}</span>
+                    </div>
+                    <div class="flex justify-between py-2">
+                        <span class="font-semibold text-gray-600">Gender:</span>
+                        <span class="text-gray-800">${gender}</span>
+                    </div>
+                `;
+
+                // 3. Update UI
+                $('#regForm').fadeOut(300, function() {
+                    $('#dynamicContent').html(formattedHtml);
+                    $('#resultArea').removeClass('hidden').fadeIn(300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
